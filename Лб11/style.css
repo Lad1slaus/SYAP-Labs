@@ -1,0 +1,82 @@
+/* Простая светлая тема: только flex, без градиентов и фиксированных панелей */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, Arial, sans-serif; font-size: 15px; line-height: 1.4; color: #222; background: #f4f5f7; }
+h2 { margin-bottom: 12px; font-size: 18px; }
+
+/* Шапка: название сервиса, поиск и фильтры */
+.header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 20px; background: #fff; border-bottom: 1px solid #ddd; }
+.logo { font-size: 20px; color: #2563eb; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar input, .toolbar select { padding: 7px 10px; font: inherit; color: #222; background: #fff; border: 1px solid #ccc; border-radius: 4px; }
+.search { width: 260px; }
+.favorites-filter { display: flex; align-items: center; gap: 6px; color: #555; cursor: pointer; }
+.favorites-filter input { accent-color: #2563eb; }
+
+/* Две колонки: каталог и плейлист */
+.layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 20px; }
+.catalog-section { flex: 1 1 420px; }
+.playlist-section { flex: 0 1 300px; padding: 14px; background: #fff; border: 1px solid #ddd; border-radius: 6px; }
+.badge { font-size: 14px; color: #2563eb; }
+
+/* Каталог и карточка композиции */
+.catalog { display: flex; flex-wrap: wrap; gap: 12px; }
+.card { width: 200px; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid #ddd; border-radius: 6px; }
+.card-cover { width: 100%; height: 110px; object-fit: cover; display: block; }
+.card-cover-placeholder { display: flex; align-items: center; justify-content: center; font-size: 32px; color: #999; background: #eceef2; }
+.card-body { flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.card-title { font-weight: 600; }
+.card-artist { color: #555; }
+.card-meta { font-size: 13px; color: #777; }
+.card-actions { display: flex; flex-direction: column; gap: 6px; padding: 0 10px 10px; }
+.card-actions button { padding: 6px; font: inherit; font-size: 13px; cursor: pointer; color: #fff; background: #2563eb; border: 1px solid #2563eb; border-radius: 4px; }
+.card-actions .btn-playlist { color: #2563eb; background: #fff; }
+.card-actions .btn-favorite { color: #2563eb; background: #fff; }
+.card-actions .btn-favorite.is-favorite { color: #2456b8; background: #eaf1ff; }
+.card-actions button:disabled { color: #666; background: #eceef2; border-color: #ddd; cursor: default; }
+
+/* Плейлист */
+.form-field { display: block; font-size: 13px; color: #555; }
+.form-field input, .form-field select, .form-field textarea { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: inherit; color: #222; background: #fff; border: 1px solid #ccc; border-radius: 4px; }
+.form-field textarea { resize: vertical; }
+.playlist-meta, .playlist-description { margin-top: 6px; font-size: 13px; color: #555; }
+.playlist-description { overflow-wrap: anywhere; white-space: pre-wrap; }
+.playlist-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.playlist-actions button { padding: 5px 8px; font: inherit; font-size: 13px; color: #2563eb; background: #fff; border: 1px solid #2563eb; border-radius: 4px; cursor: pointer; }
+.playlist-actions button[type="submit"] { color: #fff; background: #2563eb; }
+.create-playlist { margin: 12px 0; padding: 10px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+.create-playlist summary { font-size: 14px; color: #2456b8; cursor: pointer; }
+.playlist-form { margin-top: 10px; }
+.playlist-form .form-field + .form-field { margin-top: 8px; }
+.form-error { font-size: 13px; color: #a92727; }
+.form-error:not(:empty) { margin: 8px 0; }
+.stats { margin-bottom: 10px; font-size: 13px; color: #666; }
+.playlist { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.playlist-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #f4f5f7; border-radius: 4px; }
+.playlist-number { width: 18px; color: #2563eb; }
+.playlist-info { flex: 1; min-width: 0; }
+.playlist-title { font: inherit; font-size: 14px; color: #2456b8; text-align: left; background: none; border: 0; cursor: pointer; }
+.playlist-title:hover { text-decoration: underline; }
+.playlist-artist { font-size: 12px; color: #777; }
+.playlist-duration { font-size: 12px; color: #777; }
+.btn-remove { cursor: pointer; font-size: 14px; color: #d33; background: none; border: 0; }
+.empty { width: 100%; padding: 20px; text-align: center; color: #888; }
+
+/* Область проигрывателя */
+.player { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 0 20px 20px; padding: 12px 16px; background: #fff; border: 1px solid #ddd; border-radius: 6px; }
+.player-info { flex: 1 1 220px; }
+.player-title { font-weight: 600; }
+.player-artist, .player-status, .player-time { font-size: 13px; color: #555; }
+.player-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #2563eb; }
+.player-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.player-controls button { padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; color: #2563eb; background: #fff; border: 1px solid #2563eb; border-radius: 4px; }
+.player-controls button:disabled { color: #777; border-color: #ccc; cursor: default; }
+.player-volume { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #666; }
+.player-volume output { min-width: 4ch; text-align: right; }
+
+@media (min-width: 761px) { .player { position: sticky; bottom: 12px; } }
+@media (max-width: 760px) {
+  .search { width: 100%; }
+  .catalog-section { min-width: 0; }
+  .playlist-section { flex: 1 1 100%; order: -1; }
+}

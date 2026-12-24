@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundWave — лабораторная № 10</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">♫ SoundWave</h1>
+    <div class="toolbar">
+      <input class="search" type="search" aria-label="Поиск по названию или исполнителю" placeholder="Название или исполнитель">
+      <select class="filter" aria-label="Фильтр по жанру">
+        <option value="">Все жанры</option>
+      </select>
+      <select class="sort" aria-label="Сортировка каталога">
+        <option value="">Без сортировки</option>
+        <option value="title">По названию</option>
+        <option value="duration">По длительности</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog-section">
+      <h2>Каталог <span id="catalog-count" class="badge"></span></h2>
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <aside class="playlist-section">
+      <h2>Мой плейлист</h2>
+      <div id="playlist-stats" class="stats" aria-live="polite"></div>
+      <ol id="playlist" class="playlist"></ol>
+    </aside>
+  </main>
+
+  <footer class="player">
+    <div class="player-info">
+      <div class="player-title">Выберите композицию</div>
+      <div class="player-artist"></div>
+      <div class="player-status" role="status"></div>
+      <div class="player-time">0:00 / 0:00</div>
+      <progress class="player-progress" aria-label="Позиция воспроизведения" value="0" max="1"></progress>
+    </div>
+    <div class="player-controls">
+      <button type="button" id="previous">Предыдущая</button>
+      <button type="button" id="toggle-play">Воспроизвести</button>
+      <button type="button" id="next">Следующая</button>
+    </div>
+    <label class="player-volume">Громкость
+      <input id="volume" type="range" min="0" max="100" step="1" value="50">
+      <output for="volume">50%</output>
+    </label>
+  </footer>
+
+  <script src="classes.js"></script>
+  <script src="lab10.js"></script>
+</body>
+</html>

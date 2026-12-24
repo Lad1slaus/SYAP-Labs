@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Музыкальный сервис</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- //задание 1 — структура страницы -->
+  <header class="header">
+    <h1 class="logo">♫ SoundWave</h1>
+    <div class="toolbar">
+      <input class="search" type="search" placeholder="Поиск по названию или исполнителю">
+      <select class="filter">
+        <option>Все жанры</option>
+      </select>
+      <select class="sort">
+        <option>Без сортировки</option>
+        <option>По названию</option>
+        <option>По длительности</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog-section">
+      <h2>Каталог <span id="catalog-count" class="badge"></span></h2>
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <aside class="playlist-section">
+      <h2>Мой плейлист</h2>
+      <div id="playlist-stats" class="stats"></div>
+      <ol id="playlist" class="playlist"></ol>
+    </aside>
+  </main>
+
+  <footer class="player">
+    <div class="player-info">
+      <div class="player-title">Ничего не воспроизводится</div>
+      <div class="player-artist">Выберите композицию в каталоге</div>
+    </div>
+    <div class="player-controls">
+      <button type="button">⏮</button>
+      <button type="button">▶</button>
+      <button type="button">⏭</button>
+    </div>
+    <label class="player-volume">Громкость
+      <input type="range" min="0" max="100" value="50">
+    </label>
+  </footer>
+
+  <script src="classes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

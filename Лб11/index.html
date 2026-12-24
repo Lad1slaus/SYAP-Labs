@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundWave — лабораторная № 11</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo"><span id="wave"></span>SoundWave</h1>
+    <div class="toolbar">
+      <input class="search" type="search" aria-label="Поиск по названию или исполнителю" placeholder="Поиск музыки">
+      <!-- ЛР11, задание 3. Фильтр каталога по избранному. -->
+      <label class="favorites-filter">
+        <input id="favorites-only" type="checkbox">
+        Только избранное
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog-section">
+      <section class="spotlight" aria-label="Подборка треков">
+        <div class="sleeve"><img alt="" id="feature-art"></div>
+        <div class="feature-info">
+          <div class="feature-caption">Выбор SoundWave</div>
+          <h2 id="feature-title"></h2>
+          <p id="feature-artist"></p>
+          <button id="feature-play" type="button">Слушать</button>
+        </div>
+        <div class="slide-controls">
+          <button id="back" aria-label="Предыдущая рекомендация"></button>
+          <button id="forward" aria-label="Следующая рекомендация"></button>
+        </div>
+      </section>
+      <div class="catalog-head">
+        <h2>Каталог <span id="catalog-count" class="badge"></span></h2>
+      <select class="filter" aria-label="Фильтр по жанру">
+        <option value="">Все жанры</option>
+      </select>
+      <select class="sort" aria-label="Сортировка каталога">
+        <option value="">Без сортировки</option>
+        <option value="title">По названию</option>
+        <option value="duration">По длительности</option>
+      </select>
+      </div>
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <!-- ЛР11, задание 2. Выбор плейлиста и управление его содержимым. -->
+    <aside class="playlist-section">
+      <h2>Плейлисты</h2>
+      <label class="form-field">
+        Активный плейлист
+        <select id="active-playlist"></select>
+      </label>
+      <p id="playlist-access" class="playlist-meta"></p>
+      <p id="playlist-description" class="playlist-description" hidden></p>
+      <div class="playlist-actions">
+        <button id="rename-playlist" type="button" aria-expanded="false" aria-controls="rename-form">Переименовать</button>
+        <button id="delete-playlist" type="button">Удалить</button>
+      </div>
+      <!-- ЛР11, задания 2 и 6. Форма переименования и сообщение об ошибке. -->
+      <form id="rename-form" class="playlist-form" novalidate hidden>
+        <label class="form-field">
+          Новое название
+          <input name="title" type="text" required minlength="2" maxlength="40" aria-describedby="rename-error">
+        </label>
+        <p id="rename-error" class="form-error" aria-live="polite"></p>
+        <div class="playlist-actions">
+          <button type="submit">Сохранить название</button>
+          <button id="cancel-rename" type="button">Отмена</button>
+        </div>
+      </form>
+
+      <details class="create-playlist">
+        <summary>Создать плейлист</summary>
+        <!-- ЛР11, задания 1 и 6. Поля создания плейлиста и сообщение об ошибке. -->
+        <form id="create-form" class="playlist-form" novalidate>
+          <label class="form-field">
+            Название
+            <input name="title" type="text" required minlength="2" maxlength="40" aria-describedby="create-error">
+          </label>
+          <label class="form-field">
+            Описание
+            <textarea name="description" rows="2"></textarea>
+          </label>
+          <label class="form-field">
+            Тип доступа
+            <select name="access">
+              <option value="private">Личный</option>
+              <option value="public">Публичный</option>
+            </select>
+          </label>
+          <p id="create-error" class="form-error" aria-live="polite"></p>
+          <div class="playlist-actions">
+            <button type="submit">Создать</button>
+          </div>
+        </form>
+      </details>
+
+      <p id="playlist-error" class="form-error" aria-live="polite"></p>
+      <p id="storage-error" class="form-error" aria-live="polite"></p>
+      <div id="playlist-stats" class="stats" aria-live="polite"></div>
+      <ol id="playlist" class="playlist"></ol>
+    </aside>
+  </main>
+
+  <footer class="player">
+    <img id="current-cover" alt="" hidden>
+    <div class="player-info">
+      <div class="player-title">Выберите композицию</div>
+      <div class="player-artist"></div>
+      <div class="player-status" role="status"></div>
+      <div class="player-time">0:00 / 0:00</div>
+      <input type="range" min="0" max="1000" value="0" id="seek" aria-label="Перемотка">
+      <progress hidden class="player-progress" aria-label="Позиция воспроизведения" value="0" max="1"></progress>
+    </div>
+    <div class="player-controls">
+      <button type="button" id="previous">Предыдущая</button>
+      <button type="button" id="toggle-play">Воспроизвести</button>
+      <button type="button" id="next">Следующая</button>
+    </div>
+    <label class="player-volume">Громкость
+      <input id="volume" type="range" min="0" max="100" step="1" value="50">
+      <output for="volume">50%</output>
+    </label>
+  </footer>
+
+  <script src="classes.js"></script>
+  <script src="catalog.js"></script>
+  <script src="design.js"></script>
+  <script src="lab11.js"></script>
+</body>
+</html>
